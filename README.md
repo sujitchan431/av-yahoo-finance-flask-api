@@ -1,71 +1,125 @@
-# Yahoo Finance Flask API
+<div align="center">
 
-Four Flask endpoints over Yahoo Finance via `yfinance`.
+# 📈 Yahoo Finance Flask API
 
-## Setup
+[![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://python.org)
+[![Flask](https://img.shields.io/badge/Flask-3.x-black?logo=flask)](https://flask.palletsprojects.com)
+[![yfinance](https://img.shields.io/badge/yfinance-0.2.x-orange)](https://github.com/ranaroussi/yfinance)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+> REST API that wraps Yahoo Finance data — real-time prices, historical OHLCV, and analytical insights with BUY/HOLD/SELL signals.
+
+**🎓 Part of the [Analytics Vidhya GenAI Pinnacle Plus Program](https://www.analyticsvidhya.com/)**
+
+</div>
+
+---
+
+## 📋 Overview
+
+A production-ready Flask REST API over `yfinance` with 4 endpoints covering company intelligence, live stock data, historical records, and a full analytical engine computing returns, volatility, Sharpe ratio, and MA crossover signals.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Flask 3.x |
+| Data Source | yfinance (Yahoo Finance) |
+| Data Processing | pandas, numpy |
+| Language | Python 3.11 |
+
+---
+
+## 📁 Project Structure
+
+```
+1st/
+├── app.py            ← Main Flask application (276 lines)
+├── test_api.py       ← API test suite
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## 🚀 Setup & Run
 
 ```bash
 python -m venv venv
 venv\Scripts\activate          # Windows
+# source venv/bin/activate     # Linux/Mac
 pip install -r requirements.txt
 python app.py
 ```
 
-Server runs at `http://localhost:5000`.
+Server starts at `http://localhost:5000`
 
-## Endpoints
+---
 
-### 1. Company Information — `GET /api/company/<symbol>`
+## 🔌 API Endpoints
 
-Returns full company name, business summary, industry, sector, officers.
+| Method | Route | Description |
+|--------|-------|-------------|
+| `GET` | `/api/company/<symbol>` | Company name, sector, officers |
+| `GET` | `/api/stock/<symbol>` | Live price, change %, volume, market cap |
+| `POST` | `/api/historical` | OHLCV records for date range |
+| `POST` | `/api/analyze` | Full analytics: returns, volatility, Sharpe, MA signals |
+
+### Quick Test
 
 ```bash
-curl http://localhost:5000/api/company/AAPL
-```
-
-### 2. Stock Market Data — `GET /api/stock/<symbol>`
-
-Returns market state, current price, change, percent change, volume, market cap.
-
-```bash
+# Real-time stock
 curl http://localhost:5000/api/stock/AAPL
-```
 
-### 3. Historical Market Data — `POST /api/historical`
-
-JSON body. Returns OHLCV records in date range.
-
-```bash
-curl -X POST http://localhost:5000/api/historical \
-  -H "Content-Type: application/json" \
-  -d "{\"symbol\":\"AAPL\",\"start_date\":\"2024-01-01\",\"end_date\":\"2024-06-30\",\"interval\":\"1d\"}"
-```
-
-Fields:
-- `symbol` (required)
-- `start_date` (required, `YYYY-MM-DD`)
-- `end_date` (required, `YYYY-MM-DD`)
-- `interval` (optional, default `1d`. Options: `1d`, `1wk`, `1mo`, `1h`, etc.)
-
-### 4. Analytical Insights — `POST /api/analyze`
-
-JSON body. Returns performance, risk, technical signals, and recommendation.
-
-```bash
+# Analytical insights
 curl -X POST http://localhost:5000/api/analyze \
   -H "Content-Type: application/json" \
-  -d "{\"symbol\":\"AAPL\",\"start_date\":\"2023-01-01\",\"end_date\":\"2024-12-31\"}"
+  -d '{"symbol":"AAPL","start_date":"2023-01-01","end_date":"2024-12-31"}'
 ```
 
-Metrics returned:
-- Total return, annualized return, max drawdown
-- Daily/annual volatility, Sharpe ratio, risk classification
-- MA50, MA200, trend, golden/death cross signal
-- Plain-English insights and BUY/HOLD/SELL recommendation
+---
 
-## Response Format
+## 📊 Analytics Engine (POST /api/analyze)
+
+| Metric | Description |
+|--------|-------------|
+| Total return % | Overall price appreciation in period |
+| Annualized return % | CAGR over the period |
+| Max drawdown % | Worst peak-to-trough decline |
+| Daily / Annual volatility | Std dev of returns |
+| Sharpe ratio | Risk-adjusted return (rf = 0) |
+| MA50 / MA200 | Moving averages + golden/death cross detection |
+| Recommendation | BUY / HOLD / SELL |
+
+---
+
+## 📤 Response Format
 
 ```json
 { "status": "success", "data": { ... } }
 { "status": "error",   "message": "..." }
 ```
+
+---
+
+## 💡 Key Learnings
+
+- Building REST APIs with Flask route decorators and JSON responses
+- Fetching and parsing financial data with `yfinance`
+- Computing financial metrics: Sharpe ratio, max drawdown, CAGR
+- Moving average crossover (golden cross / death cross) signals
+- Proper error handling and NaN sanitization for JSON output
+
+---
+
+## 🎓 Program Context
+
+This project is **Assignment 1** of the **Analytics Vidhya GenAI Pinnacle Plus Program** — a structured learning path covering GenAI, ML, DL, NLP, RAG, and AI Agents.
+
+---
+
+## 📄 License
+
+MIT © 2026 [sujitchan431](https://github.com/sujitchan431)
